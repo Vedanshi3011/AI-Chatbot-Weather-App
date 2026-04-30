@@ -68,12 +68,12 @@ app.post('/api/chat', authenticateToken, async (req, res) => {
   if (!prompt) return res.status(400).json({ error: "Prompt is required." });
 
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    // UPDATED: Using the 'latest' alias to avoid 404 versioning errors
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash-latest" });
     
-    // Updated logic for Gemini response
     const result = await model.generateContent(prompt);
     const response = await result.response;
-    const text = response.text(); 
+    const text = response.text(); // Function call
 
     await History.create({
       userId: req.user.userId,
